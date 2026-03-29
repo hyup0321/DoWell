@@ -1,0 +1,60 @@
+<!--pages/constitution/test/test.wxml-->
+<view class="container-full" style="padding-left: 40rpx; padding-right: 40rpx; display: flex; flex-direction: column; height: 100vh;">
+  <!-- 新版本深色高定 Logo -->
+  <view class="brand-logo-neo" style="margin-top: {{navBarTop}}px; height: {{navBarHeight}}px; align-items: center; margin-bottom: 50rpx; overflow: visible;">
+    <image src="https://dowell-1416063134.cos.ap-beijing.myqcloud.com/miniprogramimg/logo.png" mode="aspectFit" style="width: 280rpx; height: 140%; mix-blend-mode: lighten; transform: translateY(-5%);" />
+  </view>
+
+  <!-- 标题 -->
+  <view class="flex-between" style="margin-bottom: 20rpx;">
+    <text style="font-size: 40rpx; font-weight: 800; letter-spacing: 2rpx;"><text class="text-primary">{{currentTest.name}}</text> 量表</text>
+    <view style="background: rgba(255,255,255,0.1); padding: 4rpx 16rpx; border-radius: 20rpx;">
+      <text class="text-hint" style="font-size: 26rpx; color: #fff;">{{currentIndex + 1}} / {{totalTests}}</text>
+    </view>
+  </view>
+
+  <text class="text-hint" style="font-size: 24rpx; display: block; margin-bottom: 30rpx;">请根据近期的体验和感觉，如实选择：</text>
+
+  <!-- 问题卡片列表 (高定玻璃版) -->
+  <scroll-view scroll-y style="flex: 1; height: 0; margin-bottom: 160rpx; overflow: visible;">
+    <view wx:for="{{currentTest.questions}}" wx:key="qIndex" wx:for-index="qIndex" class="question-card fade-in" style="animation-delay: {{qIndex * 0.05}}s;">
+      
+      <!-- 带有高定徽章的题目 -->
+      <view style="display: flex; align-items: flex-start; gap: 16rpx; margin-bottom: 30rpx;">
+        <view class="q-badge"><text>{{qIndex + 1}}</text></view>
+        <text class="question-title" style="margin-bottom: 0; flex: 1;">{{item}}</text>
+      </view>
+      
+      <!-- 自定义触压分值块 -->
+      <view class="touch-scale-container">
+        <!-- 0~5 分的按钮组，使用动态绑定 -->
+        <view class="touch-block {{answers[qIndex] === val ? 'touch-active' : ''}}" 
+              wx:for="{{[1,2,3,4,5]}}" wx:key="*this" wx:for-item="val"
+              bindtap="selectAnswer" 
+              data-question="{{qIndex}}" 
+              data-value="{{val}}">
+          <text>{{val}}</text>
+        </view>
+      </view>
+      <view class="flex-between touch-labels">
+        <text>没有(1)</text>
+        <text>总是(5)</text>
+      </view>
+    </view>
+    
+    <!-- 空白底部占位 -->
+    <view style="height: 40rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部固定导航组 -->
+  <view style="position: absolute; bottom: 80rpx; left: 40rpx; right: 40rpx; z-index: 10; display: flex; gap: 20rpx;">
+    <!-- 返回上一组 -->
+    <button wx:if="{{currentIndex > 0}}" class="btn-secondary" style="width: 180rpx; height: 90rpx; border-radius: 45rpx; font-size: 30rpx; font-weight: 600; padding: 0; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.1);" bindtap="prevTest">上一组</button>
+
+    <!-- 下一组 -->
+    <button wx:if="{{currentIndex < totalTests - 1}}" class="btn-primary" style="flex: 1; height: 90rpx; line-height: 90rpx; border-radius: 45rpx; background: var(--color-primary); font-size: 32rpx; font-weight: 600; box-shadow: 0 10rpx 40rpx rgba(0,211,127,0.3); padding: 0;" bindtap="nextTest">进入下一组</button>
+    
+    <!-- 提交测试 -->
+    <button wx:else class="btn-primary" style="flex: 1; height: 90rpx; line-height: 90rpx; border-radius: 45rpx; background: linear-gradient(135deg, #FF6B6B, #E85454); box-shadow: 0 10rpx 40rpx rgba(232,84,84,0.3); font-size: 32rpx; font-weight: 600; padding: 0;" bindtap="submitTest">提交最终测试</button>
+  </view>
+</view>

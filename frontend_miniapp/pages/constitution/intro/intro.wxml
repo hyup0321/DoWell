@@ -1,0 +1,28 @@
+<!--pages/constitution/intro/intro.wxml-->
+<view class="container-full" style="padding-left: 40rpx; padding-right: 40rpx; display: flex; flex-direction: column; min-height: 100vh;">
+  <!-- 新版本深色高定 Logo -->
+  <view class="brand-logo-neo" style="margin-top: {{navBarTop}}px; height: {{navBarHeight}}px; align-items: center; margin-bottom: 50rpx; overflow: visible;">
+    <image src="https://dowell-1416063134.cos.ap-beijing.myqcloud.com/miniprogramimg/logo.png" mode="aspectFit" style="width: 280rpx; height: 140%; mix-blend-mode: lighten; transform: translateY(-5%);" />
+  </view>
+
+  <view style="margin-top: 20rpx;">
+    <text style="font-size: 40rpx; font-weight: 700; display: block;">接下来</text>
+    <text style="font-size: 40rpx; font-weight: 700; display: block; margin-top: 10rpx;">请填写<text class="text-primary">体质辨识</text>问卷</text>
+  </view>
+
+  <!-- 留白：将图片居中 -->
+  <view style="flex: 1; display: flex; align-items: center; justify-content: center; width: 100%;">
+    <!-- 养生插图区域 -->
+    <image src="https://dowell-1416063134.cos.ap-beijing.myqcloud.com/miniprogramimg/yangsheng.png" mode="widthFix" style="width: 100%;" />
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="flex-row" style="gap: 20rpx; margin-bottom: 20rpx;">
+    <button class="btn-secondary flex-1" style="padding: 28rpx 0;" bindtap="startTest">开始填写</button>
+    <view bindtap="skipToResult" style="width: 80rpx; height: 80rpx; background: var(--color-bg-card); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+      <text style="font-size: 36rpx;">›</text>
+    </view>
+  </view>
+
+  <text class="text-center text-hint" style="font-size: 24rpx;">共九个子量表，预计用时 <text class="text-primary">3min</text></text>
+</view>

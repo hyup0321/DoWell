@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/onboarding/gender/gender",
+    "pages/onboarding/birthday/birthday",
+    "pages/onboarding/diseases/diseases",
+    "pages/onboarding/disliked-foods/disliked-foods",
+    "pages/onboarding/allergies/allergies",
+    "pages/constitution/intro/intro",
+    "pages/constitution/test/test",
+    "pages/constitution/result/result",
+    "pages/home/home",
+    "pages/diet-recommendation/diet-recommendation",
+    "pages/ai-chat/ai-chat",
+    "pages/profile/profile",
+    "pages/activities/activities",
+    "pages/calendar/calendar"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#1A1A1A",
+    "navigationBarTitleText": "DoWell",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#1A1A1A",
+    "navigationStyle": "custom"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#666666",
+    "selectedColor": "#00D37F",
+    "backgroundColor": "#0D1117",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "主页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/ai-chat/ai-chat",
+        "text": "AI助手",
+        "iconPath": "assets/icons/ai.png",
+        "selectedIconPath": "assets/icons/ai-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/icons/profile.png",
+        "selectedIconPath": "assets/icons/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

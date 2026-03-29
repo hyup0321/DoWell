@@ -1,0 +1,52 @@
+<!--pages/onboarding/birthday/birthday.wxml-->
+<view class="container-full" style="padding: 0 40rpx 40rpx;">
+  <view class="brand-logo-neo" style="margin-top: {{navBarTop}}px; height: {{navBarHeight}}px; align-items: center; margin-bottom: 50rpx; overflow: visible;">
+    <image src="https://dowell-1416063134.cos.ap-beijing.myqcloud.com/miniprogramimg/logo.png" mode="aspectFit" style="width: 280rpx; height: 140%; mix-blend-mode: lighten; transform: translateY(-5%);" />
+  </view>
+
+  <view class="text-center">
+    <text style="font-size: 44rpx; font-weight: 700; color: var(--color-primary); display: block;">新手任务</text>
+    <text class="text-hint" style="font-size: 26rpx; display: block; margin-top: 10rpx;">完成信息记录，为您生成专属方案</text>
+  </view>
+
+  <view class="progress-bar" style="margin: 30rpx 0;">
+    <view class="progress-fill" style="width: 40%;">
+      <view class="progress-dot"></view>
+    </view>
+  </view>
+
+  <view class="text-center" style="margin-top: 40rpx;">
+    <text style="font-size: 42rpx; font-weight: 700; display: block;">你的出生日期是？</text>
+    <text class="text-hint" style="font-size: 26rpx; display: block; margin-top: 16rpx;">年龄与基础代谢水平、身体活动水平息息相关</text>
+  </view>
+
+  <!-- 日期选择器（暗黑高定风格） -->
+  <picker-view 
+    mask-style="background-image: linear-gradient(to bottom, rgba(17,17,17,0.98), rgba(17,17,17,0) 40%, rgba(17,17,17,0) 60%, rgba(17,17,17,0.98));" 
+    indicator-style="height: 90rpx; border-top: 1px solid rgba(126,200,126,0.3); border-bottom: 1px solid rgba(126,200,126,0.3); background: rgba(126,200,126,0.05);" 
+    style="width: 100%; height: 500rpx; margin-top: 40rpx;" 
+    value="{{pickerValue}}" 
+    bindchange="onDateChange"
+  >
+    <picker-view-column>
+      <view wx:for="{{years}}" wx:key="*this" style="line-height: 90rpx; text-align: center; font-size: 34rpx; color: rgba(255,255,255,0.9); font-weight: 500;">{{item}}年</view>
+    </picker-view-column>
+    <picker-view-column>
+      <view wx:for="{{months}}" wx:key="*this" style="line-height: 90rpx; text-align: center; font-size: 34rpx; color: rgba(255,255,255,0.9); font-weight: 500;">{{item}}月</view>
+    </picker-view-column>
+    <picker-view-column>
+      <view wx:for="{{days}}" wx:key="*this" style="line-height: 90rpx; text-align: center; font-size: 34rpx; color: rgba(255,255,255,0.9); font-weight: 500;">{{item}}日</view>
+    </picker-view-column>
+  </picker-view>
+
+  <!-- 年龄提示 -->
+  <view style="border: 2rpx solid var(--color-primary); border-radius: var(--radius-lg); padding: 30rpx; margin-top: 30rpx; text-align: center;">
+    <text style="font-size: 40rpx;"><text class="text-primary" style="font-weight: 700;">{{age}}</text>岁</text>
+    <text class="text-hint" style="font-size: 24rpx; display: block; margin-top: 10rpx;">基础代谢高、身体活动水平高，具备身体调养的条件！</text>
+  </view>
+
+  <view class="bottom-buttons" style="position: fixed; bottom: 60rpx; left: 0; right: 0;">
+    <button class="btn-secondary" bindtap="goPrev">上一页</button>
+    <button class="btn-primary" bindtap="goNext">下一页</button>
+  </view>
+</view>

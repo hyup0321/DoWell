@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>食谱管理 - DoWell 管理后台</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #1A1A1A; color: #fff; font-family: 'PingFang SC', sans-serif; }
+    .sidebar { position: fixed; left: 0; top: 0; width: 220px; height: 100vh; background: #111; padding: 20px 0; }
+    .sidebar .logo { padding: 10px 24px 30px; font-size: 22px; font-weight: 700; color: #7EC87E; }
+    .sidebar a { display: block; padding: 14px 24px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 15px; transition: all 0.2s; }
+    .sidebar a:hover, .sidebar a.active { color: #fff; background: rgba(126,200,126,0.1); border-left: 3px solid #7EC87E; }
+    .main { margin-left: 220px; padding: 30px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .header h1 { font-size: 24px; }
+    .header .admin-info { color: rgba(255,255,255,0.5); font-size: 14px; }
+    .header .admin-info a { color: #E85454; margin-left: 16px; text-decoration: none; }
+    
+    .filter-bar { background: rgba(255,255,255,0.06); padding: 20px; border-radius: 12px; margin-bottom: 24px; display: flex; gap: 15px; align-items: center; }
+    .filter-bar select, .filter-bar button { padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: #222; color: #fff; font-size: 14px; }
+    .filter-bar button { background: #7EC87E; color: #000; font-weight: bold; border: none; cursor: pointer; }
+    
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+    .food-card { background: rgba(255,255,255,0.06); border-radius: 12px; overflow: hidden; text-align: center; padding-bottom: 15px; border: 1px solid rgba(255,255,255,0.05); }
+    .food-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; background: #fff; }
+    .food-card h3 { font-size: 16px; margin: 12px 0 6px; }
+    .food-card .tags { display: flex; justify-content: center; gap: 8px; }
+    .tag { padding: 2px 8px; border-radius: 12px; font-size: 12px; }
+    
+    /* 颜色标签 */
+    .color-yellow { background: rgba(255, 200, 0, 0.2); color: #ffd700; }
+    .color-black { background: rgba(100, 100, 100, 0.3); color: #ccc; }
+    .color-white { background: rgba(255, 255, 255, 0.2); color: #fff; }
+    .color-red { background: rgba(255, 100, 100, 0.2); color: #ff8888; }
+    .color-green { background: rgba(100, 255, 100, 0.2); color: #88ff88; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo">🌱 DoWell</div>
+    <a href="/admin">📊 仪表盘</a>
+    <a href="/admin/users">👥 用户管理</a>
+    <a href="/admin/foods" class="active">📋 食谱管理</a>
+    <a href="/admin/ai-trays">🖼️ AI生成记录</a>
+    <a href="/admin/activities">📢 活动管理</a>
+    <a href="/admin/settings">⚙️ 系统设置</a>
+  </div>
+  
+  <div class="main">
+    <div class="header">
+      <h1>推荐食谱库 (<%= total %>)</h1>
+      <div class="admin-info">👤 <%= admin.username %> <a href="/admin/logout">退出</a></div>
+    </div>
+
+    <form class="filter-bar" method="GET" action="/admin/foods">
+      <select name="color">
+        <option value="">全部五色</option>
+        <option value="yellow" <%= color=='yellow'?'selected':'' %>>黄色 (脾)</option>
+        <option value="black" <%= color=='black'?'selected':'' %>>黑色 (肾)</option>
+        <option value="white" <%= color=='white'?'selected':'' %>>白色 (肺)</option>
+        <option value="red" <%= color=='red'?'selected':'' %>>红色 (心)</option>
+        <option value="green" <%= color=='green'?'selected':'' %>>绿色 (肝)</option>
+      </select>
+      
+      <select name="category">
+        <option value="">全部分类</option>
+        <option value="drink" <%= category=='drink'?'selected':'' %>>饮品</option>
+        <option value="meat" <%= category=='meat'?'selected':'' %>>荤菜</option>
+        <option value="vegetable" <%= category=='vegetable'?'selected':'' %>>素菜</option>
+        <option value="fruit" <%= category=='fruit'?'selected':'' %>>水果</option>
+        <option value="staple" <%= category=='staple'?'selected':'' %>>主食</option>
+      </select>
+      
+      <button type="submit">筛选</button>
+      <a href="/admin/foods" style="color:rgba(255,255,255,0.5); font-size: 14px; text-decoration:none; margin-left: 10px;">重置</a>
+    </form>
+
+    <div class="food-grid">
+      <% foods.forEach(food => { 
+          const colorMap = { yellow: '黄色', black: '黑色', white: '白色', red: '红色', green: '绿色' };
+          const catMap = { drink: '饮品', meat: '荤菜', vegetable: '素菜', fruit: '水果', staple: '主食' };
+      %>
+      <div class="food-card">
+        <% const imgSrc = (typeof sysSettings !== 'undefined' && sysSettings.cos_enabled === '1' && sysSettings.cos_base_url) 
+              ? `${sysSettings.cos_base_url}/food_images_named/${food.image_file}` 
+              : `/images/foods/${food.image_file}`; %>
+        <img src="<%= imgSrc %>" alt="<%= food.name %>" loading="lazy">
+        <h3><%= food.name %></h3>
+        <div class="tags">
+          <span class="tag color-<%= food.color %>"><%= colorMap[food.color] %></span>
+          <span class="tag" style="background: rgba(255,255,255,0.1); color: #ddd;"><%= catMap[food.category] %></span>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    
+    <% if(foods.length === 0) { %>
+      <div style="text-align:center; padding: 50px; color: rgba(255,255,255,0.4);">
+        没有找到符合条件的食谱
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

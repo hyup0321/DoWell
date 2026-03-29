@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>活动管理 - DoWell后台</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #1A1A1A; color: #fff; font-family: 'PingFang SC', sans-serif; }
+    .sidebar { position: fixed; left: 0; top: 0; width: 220px; height: 100vh; background: #111; padding: 20px 0; }
+    .sidebar .logo { padding: 10px 24px 30px; font-size: 22px; font-weight: 700; color: #7EC87E; }
+    .sidebar a { display: block; padding: 14px 24px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 15px; }
+    .sidebar a:hover, .sidebar a.active { color: #fff; background: rgba(126,200,126,0.1); border-left: 3px solid #7EC87E; }
+    .main { margin-left: 220px; padding: 30px; }
+    .header { margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+    
+    .card { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    th { color: rgba(255,255,255,0.5); font-weight: normal; font-size: 14px; }
+    .btn { background: #7EC87E; color: #000; border: none; padding: 8px 16px; font-size: 14px; font-weight: bold; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-danger { background: #E85454; color: #fff; }
+    
+    /* 简单表单样式 */
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; color: rgba(255,255,255,0.8); }
+    .form-group input[type="text"], .form-group textarea { width: 100%; padding: 10px; background: #222; border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 4px; }
+    .form-group textarea { height: 100px; resize: vertical; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo">🌱 DoWell</div>
+    <a href="/admin">📊 仪表盘</a>
+    <a href="/admin/users">👥 用户管理</a>
+    <a href="/admin/foods">📋 食谱管理</a>
+    <a href="/admin/ai-trays">🖼️ AI生成记录</a>
+    <a href="/admin/activities" class="active">📢 活动管理</a>
+    <a href="/admin/settings">⚙️ 系统设置</a>
+  </div>
+  
+  <div class="main">
+    <div class="header">
+      <h1>活动管理</h1>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom: 15px;">新增活动</h3>
+      <form action="/admin/activities" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+          <label>活动标题</label>
+          <input type="text" name="title" required placeholder="例如：【21天打卡挑战】">
+        </div>
+        <div class="form-group">
+          <label>活动内容/摘要</label>
+          <textarea name="content" required placeholder="简单描述一下活动规则"></textarea>
+        </div>
+        <div class="form-group">
+          <label>上传活动头图</label>
+          <input type="file" name="image_file" accept="image/*" style="background: #222; padding: 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); width: 100%; color: #fff;">
+        </div>
+        <div class="form-group" style="margin-top: -5px;">
+          <label style="font-size: 12px; color: rgba(255,255,255,0.4);">或者直接填写外部图片链接 (优先级更低)：</label>
+          <input type="text" name="image_url" placeholder="https://...">
+        </div>
+        <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+          <input type="checkbox" name="is_active" id="isActive" checked>
+          <label for="isActive" style="margin-bottom: 0;">立即激活上线</label>
+        </div>
+        <button type="submit" class="btn" style="margin-top: 10px;">发布活动</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom: 15px;">已发布的活动 (<%= activities.length %>)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>头图</th>
+            <th>活动标题</th>
+            <th>状态</th>
+            <th>发布时间</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% activities.forEach(function(act) { %>
+            <tr>
+              <td>#<%= act.id %></td>
+              <td><img src="<%= act.image_url %>" style="width: 60px; height: 40px; border-radius: 4px; object-fit: cover;"></td>
+              <td><%= act.title %></td>
+              <td>
+                <% if(act.is_active) { %>
+                  <span style="color: #7EC87E; background: rgba(126,200,126,0.1); padding: 4px 8px; border-radius: 4px; font-size: 12px;">已上线</span>
+                <% } else { %>
+                  <span style="color: #999; background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 4px; font-size: 12px;">已下线</span>
+                <% } %>
+              </td>
+              <td><%= new Date(act.created_at).toLocaleDateString() %></td>
+              <td>
+                <form action="/admin/activities/<%= act.id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('确定要删除这个活动吗？');">
+                  <button type="submit" class="btn btn-danger" style="padding: 4px 8px; font-size: 12px;">删除</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+          <% if(activities.length === 0) { %>
+            <tr><td colspan="6" style="text-align: center; color: #999;">暂无活动</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

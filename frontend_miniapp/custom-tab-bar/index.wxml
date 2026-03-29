@@ -1,0 +1,26 @@
+<!-- 悬浮毛玻璃 Dock -->
+<view class="tab-bar-container">
+  <view class="tab-bar-dock">
+    <view wx:for="{{list}}" wx:key="index" class="tab-bar-item" data-path="{{item.pagePath}}" data-index="{{index}}" bindtap="switchTab">
+      
+      <!-- CSS 纯手绘动态图标区 -->
+      <view class="icon-wrap {{selected === index ? 'active' : ''}}">
+        <!-- 0: 主页 (折叠几何屋) -->
+        <view class="css-tab-home" wx:if="{{index === 0}}">
+           <view class="roof"></view><view class="base"></view>
+        </view>
+        <!-- 1: AI助手 (量子光环) -->
+        <view class="css-tab-ai" wx:if="{{index === 1}}">
+           <view class="core"></view><view class="ring"></view>
+        </view>
+        <!-- 2: 我的 (几何芯片人) -->
+        <view class="css-tab-me" wx:if="{{index === 2}}">
+           <view class="head"></view><view class="body"></view>
+        </view>
+      </view>
+      
+      <!-- 发光英文字迹点缀与中文主字 -->
+      <text class="tab-text {{selected === index ? 'text-active' : ''}}">{{item.text}}</text>
+    </view>
+  </view>
+</view>

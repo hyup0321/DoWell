@@ -1,0 +1,73 @@
+<!--pages/ai-chat/ai-chat.wxml-->
+<view class="container-full" style="display: flex; flex-direction: column; height: 100%; box-sizing: border-box;">
+  <!-- 顶部栏 -->
+  <view style="margin-top: {{navBarTop}}px; height: {{navBarHeight}}px; padding-left: 30rpx; border-bottom: 1rpx solid var(--color-border); flex-shrink: 0; display: flex; align-items: center;">
+    <text style="font-size: 36rpx; font-weight: 700;">小豆 AI语音助手</text>
+  </view>
+
+  <!-- 聊天区域 -->
+  <scroll-view scroll-y scroll-into-view="msg-{{messages.length - 1}}" style="flex: 1; height: 0; padding: 30rpx; box-sizing: border-box;">
+    <!-- AI欢迎消息 -->
+    <view class="flex-row" style="align-items: flex-start; gap: 16rpx; margin-bottom: 30rpx;">
+      <view style="width: 70rpx; height: 70rpx; border-radius: 50%; background: var(--color-bg-card); display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(0,211,127,0.3);">
+        <view class="ai-avatar-css"></view>
+      </view>
+      <view style="background: var(--color-bg-card); border-radius: 20rpx; padding: 24rpx; max-width: 75%;">
+        <text style="font-size: 28rpx; line-height: 1.6;">健康管理不用愁～随时把三餐发给我，AI小豆管理大师把关您的饮食健康！</text>
+      </view>
+    </view>
+
+    <!-- 功能提示 -->
+    <view style="background: var(--color-bg-card); border-radius: 20rpx; padding: 30rpx; margin-bottom: 30rpx; margin-left: 86rpx;">
+      <text style="font-size: 28rpx; display: block; margin-bottom: 16rpx;">你可以这样做：</text>
+      <view wx:for="{{tips}}" wx:key="*this" style="background: rgba(126,200,126,0.15); border-radius: 12rpx; padding: 20rpx; margin-bottom: 12rpx;">
+        <text style="font-size: 26rpx; color: var(--color-primary-light);">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 消息列表 -->
+    <view wx:for="{{messages}}" wx:key="index" id="msg-{{index}}" style="margin-bottom: 24rpx;">
+      <!-- 用户消息 -->
+      <view wx:if="{{item.role === 'user'}}" style="display: flex; justify-content: flex-end; gap: 16rpx;">
+        <view style="background: var(--color-primary); border-radius: 20rpx; padding: 24rpx; max-width: 70%;">
+          <text style="font-size: 28rpx; color: #1A1A1A;">{{item.content}}</text>
+        </view>
+        <view style="width: 60rpx; height: 60rpx; border-radius: 50%; background: rgba(58,160,242,0.1); border: 1px solid rgba(58,160,242,0.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <view class="user-avatar-css"></view>
+        </view>
+      </view>
+      <!-- AI消息 (隐藏还没内容时的空包袱，让他被下面的动画代替) -->
+      <view wx:elif="{{item.role === 'assistant' && (item.content !== '' || !aiTyping)}}" class="flex-row" style="align-items: flex-start; gap: 16rpx;">
+        <view style="width: 60rpx; height: 60rpx; border-radius: 50%; background: var(--color-bg-card); display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(0,211,127,0.3);">
+          <view class="ai-avatar-css"></view>
+        </view>
+        <view style="background: var(--color-bg-card); border-radius: 20rpx; padding: 24rpx; max-width: 75%;">
+          <text style="font-size: 28rpx; line-height: 1.6;" user-select="true">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- AI 正在输入 -->
+    <view wx:if="{{aiTyping}}" class="flex-row" style="align-items: flex-start; gap: 16rpx; margin-bottom: 24rpx;">
+      <view style="width: 60rpx; height: 60rpx; border-radius: 50%; background: var(--color-bg-card); display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(0,211,127,0.3);">
+         <view class="ai-avatar-css"></view>
+      </view>
+      <view style="background: var(--color-bg-card); border-radius: 20rpx; padding: 24rpx; display: flex; align-items: center; gap: 8rpx;">
+        <view class="typing-dot"></view>
+        <view class="typing-dot" style="animation-delay: 0.2s;"></view>
+        <view class="typing-dot" style="animation-delay: 0.4s;"></view>
+      </view>
+    </view>
+    <!-- 空白占位防遮挡 -->
+    <view style="height: 40rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部输入栏 (避让 custom-tab-bar) -->
+  <view style="padding: 20rpx 30rpx; border-top: 1rpx solid var(--color-border); padding-bottom: 220rpx; background: var(--color-bg);">
+    <view class="flex-row" style="gap: 16rpx;">
+      <view style="flex: 1; background: var(--color-bg-card); border-radius: 30rpx; padding: 20rpx 30rpx;">
+        <input placeholder="发消息..." value="{{inputText}}" bindinput="onInput" bindconfirm="sendMessage" confirm-type="send" disabled="{{aiTyping}}" />
+      </view>
+    </view>
+  </view>
+</view>

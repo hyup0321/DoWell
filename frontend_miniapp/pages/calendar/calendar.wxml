@@ -1,0 +1,64 @@
+<view class="container-full" style="display: flex; flex-direction: column; height: 100vh; background: var(--color-bg);">
+  <!-- 顶部栏 -->
+  <view style="margin-top: {{navBarTop}}px; height: {{navBarHeight}}px; flex-shrink: 0; display: flex; align-items: center; gap: 20rpx; padding: 0 30rpx;">
+    <text style="font-size: 44rpx; font-weight: 300;" bindtap="goBack">‹</text>
+    <text style="font-size: 36rpx; font-weight: bold; letter-spacing: 2rpx;">饮食日历</text>
+  </view>
+
+  <!-- 横向日历带 -->
+  <view class="calendar-wrapper">
+    <scroll-view scroll-x scroll-with-animation scroll-into-view="{{scrollIntoId}}" style="white-space: nowrap; padding: 20rpx 0;">
+      <view wx:for="{{dateList}}" wx:key="fullDate" id="date-{{index}}" 
+            class="date-item {{item.fullDate === selectedDate ? 'active' : ''}}" 
+            bindtap="selectDate" data-date="{{item.fullDate}}">
+        <view class="weekday">{{item.weekday}}</view>
+        <view class="day">{{item.day}}</view>
+        <!-- 五色标注点 -->
+        <view class="dot {{item.hasLog ? 'bg-' + item.color : ''}}"></view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 选中日期详情区 -->
+  <scroll-view scroll-y style="flex: 1; height: 0; padding: 40rpx 30rpx; box-sizing: border-box;">
+    
+    <view class="detail-header" style="margin-bottom: 40rpx; display: flex; justify-content: space-between; align-items: flex-end;">
+      <view>
+        <view style="font-size: 48rpx; font-weight: bold; font-family: 'Times New Roman', Times, serif;">{{selectedDateStr}}</view>
+        <view style="color: rgba(255,255,255,0.5); font-size: 24rpx; margin-top: 8rpx;">{{isToday ? '今天' : '历史打卡'}}</view>
+      </view>
+    </view>
+
+    <!-- 已有打卡记录展示 -->
+    <block wx:if="{{currentLog}}">
+      <view class="log-card">
+        <view class="color-tag color-{{currentLog.color}}">
+          <text class="color-dot bg-{{currentLog.color}}"></text>中医五色：{{colorNameMap[currentLog.color]}}
+        </view>
+        <image class="log-img" src="{{currentLog.image_url}}" mode="aspectFill"></image>
+        <view class="log-text">{{currentLog.recipe_name}}</view>
+        <view style="display: flex; justify-content: space-between; align-items: center; margin-top: 30rpx;">
+          <view style="font-size: 24rpx; color: rgba(255,255,255,0.4);">
+            <text>✓</text> DoWell 智能识别打卡
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 未打卡空状态 -->
+    <block wx:else>
+      <view class="empty-state">
+        <view style="width: 120rpx; height: 120rpx; border-radius: 50%; border: 4rpx dashed rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; margin-bottom: 40rpx;">
+          <view style="width: 30rpx; height: 30rpx; border-radius: 50%; background: rgba(255,255,255,0.05);"></view>
+        </view>
+        <view style="font-size: 32rpx; color: #fff; margin-bottom: 10rpx;">暂无饮食打卡记录</view>
+        <view style="font-size: 24rpx; color: rgba(255,255,255,0.4); margin-bottom: 40rpx;">生成 AI 推荐并启动豆浆机即可自动打卡</view>
+        
+        <button class="btn-primary" style="width: 80%; border-radius: 50rpx; padding: 24rpx 0; font-size: 28rpx;" bindtap="mockCheckin">
+          体验一键随机生成打卡
+        </button>
+      </view>
+    </block>
+  </scroll-view>
+
+</view>

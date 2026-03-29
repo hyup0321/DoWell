@@ -1,0 +1,86 @@
+/* pages/constitution/test/test.wxss */
+
+/* 新版答题卡 */
+.question-card {
+  background: var(--color-bg-card);
+  border-radius: 30rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+}
+
+.question-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 30rpx;
+  line-height: 1.5;
+  color: #fff;
+}
+
+/* 数字精美徽章 */
+.q-badge {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 12rpx;
+  background: rgba(0, 211, 127, 0.15);
+  border: 2rpx solid rgba(0, 211, 127, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+.q-badge text {
+  color: #00D37F;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+/* 自定义触压分值区块 */
+.touch-scale-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.touch-block {
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.08); /* 基础暗色 */
+  border: 2rpx solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.touch-block text {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s;
+}
+
+/* 选中项的荧光波浪反馈 */
+.touch-block.touch-active {
+  background: rgba(0, 211, 127, 0.15);
+  border-color: #00D37F;
+  transform: translateY(-4rpx) scale(1.05);
+  box-shadow: 0 10rpx 30rpx rgba(0, 211, 127, 0.3);
+}
+.touch-block.touch-active text {
+  color: #00D37F;
+  font-weight: 800;
+}
+
+/* 两极标签 */
+.touch-labels {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.3);
+  padding: 0 10rpx;
+}

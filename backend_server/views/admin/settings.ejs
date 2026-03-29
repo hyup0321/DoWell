@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>系统设置 - DoWell后台</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #1A1A1A; color: #fff; font-family: 'PingFang SC', sans-serif; }
+    .sidebar { position: fixed; left: 0; top: 0; width: 220px; height: 100vh; background: #111; padding: 20px 0; }
+    .sidebar .logo { padding: 10px 24px 30px; font-size: 22px; font-weight: 700; color: #7EC87E; }
+    .sidebar a { display: block; padding: 14px 24px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 15px; }
+    .sidebar a:hover, .sidebar a.active { color: #fff; background: rgba(126,200,126,0.1); border-left: 3px solid #7EC87E; }
+    .main { margin-left: 220px; padding: 30px; }
+    .header { margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+    
+    .card { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 30px; margin-bottom: 24px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 8px; color: rgba(255,255,255,0.8); font-size: 14px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; background: #222; border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 6px; font-size: 14px; }
+    .form-group textarea { height: 120px; resize: vertical; }
+    .form-text { display: block; margin-top: 6px; font-size: 12px; color: rgba(255,255,255,0.4); }
+    
+    .btn { background: #7EC87E; color: #000; border: none; padding: 12px 30px; font-size: 15px; font-weight: bold; border-radius: 6px; cursor: pointer; }
+    .alert-success { background: rgba(126,200,126,0.2); color: #7EC87E; padding: 12px; border-radius: 6px; margin-bottom: 20px; }
+    
+    .dynamic-fields { display: none; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 6px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo">🌱 DoWell</div>
+    <a href="/admin">📊 仪表盘</a>
+    <a href="/admin/users">👥 用户管理</a>
+    <a href="/admin/foods">📋 食谱管理</a>
+    <a href="/admin/ai-trays">🖼️ AI生成记录</a>
+    <a href="/admin/activities">📢 活动管理</a>
+    <a href="/admin/settings" class="active">⚙️ 系统设置</a>
+  </div>
+  
+  <div class="main">
+    <div class="header">
+      <h1>系统设置</h1>
+    </div>
+
+    <% if (success) { %>
+      <div class="alert-success">✓ 设置保存成功！</div>
+    <% } %>
+
+    <form method="POST" action="/admin/settings">
+      <div class="card">
+        <h3 style="margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">AI 餐盘生成配置</h3>
+        
+        <div class="form-group">
+          <label>AI 服务商选择</label>
+          <select name="ai_provider" id="ai_provider" onchange="toggleFields()">
+            <option value="aliyun" <%= settings.ai_provider === 'aliyun' ? 'selected' : '' %>>阿里云 (通义万相)</option>
+            <option value="volcengine" <%= settings.ai_provider === 'volcengine' ? 'selected' : '' %>>字节跳动 (火山引擎/豆包)</option>
+          </select>
+        </div>
+
+        <!-- 阿里云配置 -->
+        <div id="aliyun_fields" class="dynamic-fields" style="<%= settings.ai_provider === 'aliyun' ? 'display:block;' : '' %>">
+          <div class="form-group">
+            <label>DashScope API Key</label>
+            <input type="password" name="aliyun_api_key" value="<%= settings.aliyun_api_key %>" placeholder="sk-xxxxxxxxxx">
+          </div>
+        </div>
+
+        <!-- 字节跳动配置 -->
+        <div id="volcengine_fields" class="dynamic-fields" style="<%= settings.ai_provider === 'volcengine' ? 'display:block;' : '' %>">
+          <div class="form-group">
+            <label>Volcengine API Key</label>
+            <input type="password" name="volcengine_api_key" value="<%= settings.volcengine_api_key %>" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+          </div>
+          <div class="form-group">
+            <label>Endpoint ID (接入点IP)</label>
+            <input type="text" name="volcengine_endpoint_id" value="<%= settings.volcengine_endpoint_id %>" placeholder="ep-xxxxxxxx-xxx">
+            <small class="form-text">在火山引擎后台创建的图像模型接入点ID</small>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 20px;">
+          <label>AI 生图模型配置 (Endpoint / 模型名)</label>
+          <input type="text" name="ai_model_name" value="<%= settings.ai_model_name %>">
+          <small class="form-text">阿里云推荐：wanx-v1 | 火山引擎填写具体的生图模型名(如doubao-seedream...)或Endpoint ID</small>
+        </div>
+
+        <div class="form-group">
+          <label>AI 生图 Prompt 模板</label>
+          <textarea name="ai_prompt_template"><%= settings.ai_prompt_template %></textarea>
+          <small class="form-text">请保留 {drink}, {fruit}, {meat}, {vegetable}, {staple} 作为动态替换的展位符。</small>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">腾讯云 COS 对象存储配置</h3>
+        
+        <div class="form-group">
+          <label>是否开启云存储极速访问加速</label>
+          <select name="cos_enabled">
+            <option value="1" <%= settings.cos_enabled === '1' ? 'selected' : '' %>>开启 (推荐，图片秒开)</option>
+            <option value="0" <%= settings.cos_enabled === '0' ? 'selected' : '' %>>关闭 (使用本地图片服务器)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>COS 访问外网域名 (Base URL)</label>
+          <input type="text" name="cos_base_url" value="<%= settings.cos_base_url %>" placeholder="例如: https://dowell-xxx.cos.ap-guangzhou.myqcloud.com">
+          <small class="form-text">请填写带 https:// 前缀的您的 COS 外网访问域名，末尾不要加 / 斜杠。</small>
+        </div>
+
+        <h4 style="margin: 20px 0 10px; font-size: 14px; color: rgba(255,255,255,0.6);">👇 下方为 AI 合成图片全自动上传同步必填项：</h4>
+
+        <div class="form-group">
+          <label>Bucket (存储桶名字)</label>
+          <input type="text" name="cos_bucket" value="<%= settings.cos_bucket %>" placeholder="例如: dowell-1250000000">
+        </div>
+
+        <div class="form-group">
+          <label>Region (地域)</label>
+          <input type="text" name="cos_region" value="<%= settings.cos_region %>" placeholder="例如: ap-guangzhou">
+        </div>
+
+        <div class="form-group">
+          <label>SecretId</label>
+          <input type="password" name="cos_secret_id" value="<%= settings.cos_secret_id %>" placeholder="您的腾讯云 API 密钥 ID">
+        </div>
+
+        <div class="form-group">
+          <label>SecretKey</label>
+          <input type="password" name="cos_secret_key" value="<%= settings.cos_secret_key %>" placeholder="您的腾讯云 API 密钥 Key">
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">AI 对话配置</h3>
+
+        <div class="form-group">
+          <label>AI 聊天对话模型配置 (模型名)</label>
+          <input type="text" name="ai_text_model_name" value="<%= settings.ai_text_model_name %>" placeholder="如 doubao-1.5-pro-32k-250115">
+          <small class="form-text">用于小程序 AI 营养师聊天，请填入火山引擎豆包（如 doubao-1.5-pro-32k-250115）的模型名，已无需 Endpoint ID 格式。</small>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">微信小程序配置 (一键登录专用)</h3>
+
+        <div class="form-group">
+          <label>AppID (小程序ID)</label>
+          <input type="text" name="wx_appid" value="<%= settings.wx_appid || '' %>" placeholder="如: wx1234abcd...">
+        </div>
+        <div class="form-group">
+          <label>AppSecret (小程序密钥)</label>
+          <input type="password" name="wx_secret" value="<%= settings.wx_secret || '' %>" placeholder="如: 1234abcdef...">
+        </div>
+      </div>
+
+      <button type="submit" class="btn" style="margin-bottom: 50px;">保存所有设置</button>
+    </form>
+  </div>
+
+  <script>
+    function toggleFields() {
+      const provider = document.getElementById('ai_provider').value;
+      document.getElementById('aliyun_fields').style.display = provider === 'aliyun' ? 'block' : 'none';
+      document.getElementById('volcengine_fields').style.display = provider === 'volcengine' ? 'block' : 'none';
+      
+      // Auto-suggest model name
+      const modelInput = document.querySelector('input[name="ai_model_name"]');
+      if(provider === 'aliyun' && !modelInput.value.includes('wanx')) {
+        modelInput.value = 'wanx-v1';
+      }
+    }
+    // Trigger on load
+    toggleFields();
+  </script>
+</body>
+</html>

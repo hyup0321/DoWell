@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>用户详情 - DoWell</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #1A1A1A; color: #fff; font-family: 'PingFang SC', sans-serif; }
+    .sidebar { position: fixed; left: 0; top: 0; width: 220px; height: 100vh; background: #111; padding: 20px 0; }
+    .sidebar .logo { padding: 10px 24px 30px; font-size: 22px; font-weight: 700; color: #7EC87E; }
+    .sidebar a { display: block; padding: 14px 24px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 15px; }
+    .sidebar a:hover, .sidebar a.active { color: #fff; background: rgba(126,200,126,0.1); border-left: 3px solid #7EC87E; }
+    .main { margin-left: 220px; padding: 30px; }
+    .back { color: #7EC87E; text-decoration: none; font-size: 14px; margin-bottom: 20px; display: inline-block; }
+    .card { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+    .card h3 { font-size: 16px; color: rgba(255,255,255,0.8); margin-bottom: 16px; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .info-item { font-size: 14px; }
+    .info-item label { color: rgba(255,255,255,0.5); display: block; font-size: 12px; margin-bottom: 4px; }
+    .tag { display: inline-block; padding: 4px 12px; background: rgba(126,200,126,0.15); color: #7EC87E; border-radius: 6px; font-size: 12px; margin: 2px; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo">🌱 DoWell</div>
+    <a href="/admin">📊 仪表盘</a>
+    <a href="/admin/users" class="active">👥 用户管理</a>
+    <a href="/admin/foods">📋 食谱管理</a>
+    <a href="/admin/ai-trays">🖼️ AI生成记录</a>
+    <a href="/admin/activities">📢 活动管理</a>
+    <a href="/admin/settings">⚙️ 系统设置</a>
+  </div>
+  <div class="main">
+    <a href="/admin/users" class="back">← 返回用户列表</a>
+    <h1 style="margin: 16px 0 24px;"><%= user ? user.username : '未知' %></h1>
+
+    <% if (user) { %>
+    <div class="card">
+      <h3>基本信息</h3>
+      <div class="info-grid">
+        <div class="info-item"><label>ID</label><%= user.id %></div>
+        <div class="info-item"><label>邮箱</label><%= user.email %></div>
+        <div class="info-item"><label>积分</label><%= user.points %></div>
+        <div class="info-item"><label>勋章</label><%= user.badges %></div>
+        <div class="info-item"><label>注册时间</label><%= new Date(user.created_at).toLocaleString() %></div>
+      </div>
+    </div>
+    <% } %>
+
+    <% if (profile) { %>
+    <div class="card">
+      <h3>健康档案</h3>
+      <div class="info-grid">
+        <div class="info-item"><label>性别</label><%= profile.gender === 'male' ? '男' : profile.gender === 'female' ? '女' : '未设置' %></div>
+        <div class="info-item"><label>生日</label><%= profile.birthday ? new Date(profile.birthday).toLocaleDateString() : '未设置' %></div>
+        <div class="info-item">
+          <label>疾病</label>
+          <% const diseases = typeof profile.diseases === 'string' ? JSON.parse(profile.diseases || '[]') : (profile.diseases || []); %>
+          <% diseases.forEach(d => { %><span class="tag"><%= d %></span><% }) %>
+          <% if (diseases.length === 0) { %>无<% } %>
+        </div>
+        <div class="info-item">
+          <label>过敏食物</label>
+          <% const allergies = typeof profile.allergies === 'string' ? JSON.parse(profile.allergies || '[]') : (profile.allergies || []); %>
+          <% allergies.forEach(a => { %><span class="tag"><%= a %></span><% }) %>
+          <% if (allergies.length === 0) { %>无<% } %>
+        </div>
+      </div>
+    </div>
+    <% } %>
+
+    <% if (results && results.length > 0) { %>
+    <div class="card">
+      <h3>体质测试记录</h3>
+      <% results.forEach(r => { %>
+        <div style="padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+          <span class="tag"><%= r.main_type || '未判定' %></span>
+          <span style="color: rgba(255,255,255,0.4); font-size: 13px; margin-left: 12px;"><%= new Date(r.created_at).toLocaleString() %></span>
+        </div>
+      <% }) %>
+    </div>
+    <% } %>
+  </div>
+</body>
+</html>

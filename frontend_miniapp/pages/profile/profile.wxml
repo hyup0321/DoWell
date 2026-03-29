@@ -1,0 +1,136 @@
+<!--pages/profile/profile.wxml-->
+<view class="container-full safe-top" style="padding-left: 30rpx; padding-right: 30rpx; padding-bottom: 220rpx; background: var(--color-bg); min-height: 100vh; box-sizing: border-box;">
+
+  <!-- 1. 动态健康名片 (Health Status Card) -->
+  <view class="health-card" style="margin-top: 20rpx;">
+    <!-- 已登录状态 -->
+    <block wx:if="{{isLoggedIn}}">
+      <view class="flex-between">
+        <view class="flex-row" style="gap: 24rpx;">
+          <view class="avatar-wrap" bindlongpress="handleLogout">
+            <image src="{{userInfo.avatarUrl}}" style="width: 100%; height: 100%; border-radius: 50%;" mode="aspectFill" wx:if="{{userInfo.avatarUrl}}"></image>
+            <view class="css-avatar" wx:else>
+              <view class="eye left"></view><view class="eye right"></view><view class="mouth"></view>
+            </view>
+          </view>
+          <view>
+            <text style="font-size: 38rpx; font-weight: 700; color: #fff; display: block; margin-bottom: 8rpx;">{{userInfo.username || '微信用户'}}</text>
+            <view class="constitution-tag">当前体质：{{userInfo.constitution}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="score-board">
+        <view class="score-item">
+          <text class="score-val">{{userInfo.balanceScore}}</text>
+          <text class="score-label">五色均衡分</text>
+        </view>
+        <view class="score-divider"></view>
+        <view class="score-item">
+          <text class="score-val">{{userInfo.points}}</text>
+          <text class="score-label">DoWell 积分</text>
+        </view>
+        <view class="score-divider"></view>
+        <view class="score-item">
+          <text class="score-val">{{userInfo.badges}}</text>
+          <text class="score-label">养生勋章</text>
+        </view>
+      </view>
+    </block>
+    
+    <!-- 未登录状态 -->
+    <block wx:else>
+      <view class="flex-row" style="align-items: center; justify-content: center; flex-direction: column; padding: 40rpx 0;">
+        <view class="avatar-wrap" style="opacity: 0.5; margin-bottom: 30rpx; border: 2px dashed rgba(255,255,255,0.2);">
+          <view class="css-avatar">
+              <view class="eye left" style="background: rgba(255,255,255,0.5)"></view>
+              <view class="eye right" style="background: rgba(255,255,255,0.5)"></view>
+              <view class="mouth" style="border-color: rgba(255,255,255,0.5)"></view>
+          </view>
+        </view>
+        <view style="font-size: 26rpx; color: rgba(255,255,255,0.5); margin-bottom: 40rpx;">建立您的专属 AI 健康档案</view>
+        
+        <button class="btn-primary" style="width: 80%; border-radius: 50rpx; padding: 24rpx 0; font-size: 32rpx; font-weight: 600; letter-spacing: 2rpx; box-shadow: 0 10rpx 40rpx rgba(0,211,127,0.3);" bindtap="handleWxLogin">
+          一键闪电登录 DoWell
+        </button>
+      </view>
+    </block>
+  </view>
+
+  <!-- 2. 健康引擎四宫格 (Core Engine) -->
+  <view class="engine-grid">
+    <view class="engine-item" bindtap="goHealthProfile">
+      <view class="icon-box bg-purple">
+        <view class="css-icon-folder"></view>
+      </view>
+      <text class="engine-text">健康档案</text>
+    </view>
+    <view class="engine-item" bindtap="goConstitutionRetest">
+      <view class="icon-box bg-yellow">
+        <view class="css-icon-flask"></view>
+      </view>
+      <text class="engine-text">重新测体质</text>
+    </view>
+    <view class="engine-item" bindtap="goMyRecipes">
+      <view class="icon-box bg-green">
+        <view class="css-icon-book"></view>
+      </view>
+      <text class="engine-text">私房食谱库</text>
+    </view>
+    <view class="engine-item" bindtap="goMyBadges">
+      <view class="icon-box bg-red">
+        <view class="css-icon-medal"></view>
+      </view>
+      <text class="engine-text">养生荣誉</text>
+    </view>
+  </view>
+
+  <!-- 3. DoWell 智能机器联动卡片 (Smart Hardware Card) -->
+  <view class="hardware-card">
+    <view class="flex-between" style="border-bottom: 1rpx solid rgba(255,255,255,0.08); padding-bottom: 24rpx; margin-bottom: 24rpx;">
+      <view class="flex-row" style="gap: 16rpx;">
+        <!-- 纯CSS：硬件主机 -->
+        <view class="css-icon-cpu"></view>
+        <view>
+          <view style="font-size: 30rpx; font-weight: bold; color: #fff;">DoWell 智能破壁机 (第4代)</view>
+          <view style="font-size: 22rpx; color: var(--color-primary); margin-top: 4rpx;">{{deviceState}}</view>
+        </view>
+      </view>
+      <view class="device-status-dot"></view>
+    </view>
+    
+    <view class="flex-row" style="justify-content: flex-start; gap: 20rpx;">
+      <view class="hardware-btn" bindtap="doDeviceClean">
+        <view class="css-icon-sparkle"></view> 智能清洗
+      </view>
+      <view class="hardware-btn" bindtap="checkFilter">
+        <view class="css-icon-shield"></view> 滤网寿命
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. 服务与设置列表 (Services List) -->
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goWeeklySummary">
+      <view class="flex-row" style="gap: 20rpx;">
+        <view class="css-menu-doc"></view>
+        <text style="font-size: 28rpx; color: #fff;">上周饮食小结</text>
+      </view>
+      <text class="text-hint">›</text>
+    </view>
+    <view class="menu-item" bindtap="goAISettings">
+      <view class="flex-row" style="gap: 20rpx;">
+        <view class="css-menu-bot"></view>
+        <text style="font-size: 28rpx; color: #fff;">AI 助手音色偏好设置</text>
+      </view>
+      <text class="text-hint">›</text>
+    </view>
+    <view class="menu-item border-none" bindtap="goConsulting">
+      <view class="flex-row" style="gap: 20rpx;">
+        <view class="css-menu-chat"></view>
+        <text style="font-size: 28rpx; color: #fff;">专属营养顾问</text>
+      </view>
+      <text class="text-hint">›</text>
+    </view>
+  </view>
+
+</view>

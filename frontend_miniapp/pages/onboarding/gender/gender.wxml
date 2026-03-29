@@ -1,0 +1,46 @@
+<!--pages/onboarding/gender/gender.wxml-->
+<view class="container-full" style="padding: 0 40rpx 40rpx;">
+  <view class="brand-logo-neo" style="margin-top: {{navBarTop}}px; height: {{navBarHeight}}px; align-items: center; margin-bottom: 50rpx; overflow: visible;">
+    <image src="https://dowell-1416063134.cos.ap-beijing.myqcloud.com/miniprogramimg/logo.png" mode="aspectFit" style="width: 280rpx; height: 140%; mix-blend-mode: lighten; transform: translateY(-5%);" />
+  </view>
+
+  <view class="text-center fade-in">
+    <text style="font-size: 44rpx; font-weight: 700; color: var(--color-primary); display: block;">新手任务</text>
+    <text class="text-hint" style="font-size: 26rpx; display: block; margin-top: 10rpx;">完成信息记录，为您生成专属方案</text>
+  </view>
+
+  <!-- 进度条 -->
+  <view class="progress-bar" style="margin: 30rpx 0;">
+    <view class="progress-fill" style="width: 20%;">
+      <view class="progress-dot"></view>
+    </view>
+  </view>
+
+  <!-- 问题 -->
+  <view class="text-center" style="margin-top: 60rpx;">
+    <text style="font-size: 42rpx; font-weight: 700; display: block;">你的性别是？</text>
+    <text class="text-hint" style="font-size: 26rpx; display: block; margin-top: 16rpx;">生理性别和激素会影响我们身体代谢食物的方式</text>
+  </view>
+
+  <!-- 性别选择 -->
+  <view class="flex-row" style="justify-content: center; gap: 80rpx; margin-top: 80rpx;">
+    <view bindtap="selectGender" data-gender="female" class="flex-col" style="align-items: center; gap: 20rpx;">
+      <view style="width: 200rpx; height: 200rpx; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; border: 6rpx solid {{gender === 'female' ? 'var(--color-primary)' : 'transparent'}};">
+        <text style="font-size: 100rpx;">👩</text>
+      </view>
+      <text style="font-size: 32rpx; font-weight: 500;">女性</text>
+    </view>
+    <view bindtap="selectGender" data-gender="male" class="flex-col" style="align-items: center; gap: 20rpx;">
+      <view style="width: 200rpx; height: 200rpx; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; border: 6rpx solid {{gender === 'male' ? 'var(--color-primary)' : 'transparent'}};">
+        <text style="font-size: 100rpx;">👨</text>
+      </view>
+      <text style="font-size: 32rpx; font-weight: 500;">男性</text>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-buttons" style="position: fixed; bottom: 60rpx; left: 0; right: 0;">
+    <button class="btn-secondary" bindtap="goPrev">上一页</button>
+    <button class="btn-primary" bindtap="goNext">下一页</button>
+  </view>
+</view>

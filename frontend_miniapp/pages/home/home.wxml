@@ -1,0 +1,67 @@
+<!--pages/home/home.wxml-->
+<view class="container-full" style="padding-bottom: 220rpx; display: flex; flex-direction: column; height: 100vh; box-sizing: border-box;">
+  <!-- 顶部导航 -->
+  <view class="flex-row" style="margin-top: {{navBarTop}}px; height: {{navBarHeight}}px; align-items: center; padding-left: 30rpx; gap: 16rpx; overflow: visible;">
+    <image src="https://dowell-1416063134.cos.ap-beijing.myqcloud.com/miniprogramimg/logo.png" mode="aspectFit" style="width: 280rpx; height: 140%; mix-blend-mode: lighten; transform: translateY(-5%);" />
+  </view>
+
+  <!-- 时间天气 -->
+  <view class="text-center" style="margin-top: 120rpx;">
+    <text style="font-size: 32rpx; font-weight: 600;">{{weekday}}  {{weather}}</text>
+    <text style="font-size: 26rpx; margin-left: 8rpx;">☁</text>
+    <text style="font-size: 100rpx; font-weight: 300; display: block; margin-top: 10rpx; letter-spacing: 8rpx;">{{time}}</text>
+  </view>
+
+  <!-- 四宫格 -->
+  <!-- 弹性占位符：把下半部分整体推向底部 -->
+  <view style="flex: 1; min-height: 40rpx;"></view>
+
+  <view style="display: flex; flex-wrap: wrap; gap: 24rpx; padding: 0 40rpx; justify-content: space-between;">
+    <view bindtap="goConstitution" style="width: 48%; height: 200rpx; display: flex; align-items: center; justify-content: center;">
+      <image src="https://dowell-1416063134.cos.ap-beijing.myqcloud.com/miniprogramimg/tzbs.png" mode="aspectFit" style="width: 100%; height: 100%;" />
+    </view>
+    
+    <view bindtap="goDiet" style="width: 48%; height: 200rpx; display: flex; align-items: center; justify-content: center;">
+      <image src="https://dowell-1416063134.cos.ap-beijing.myqcloud.com/miniprogramimg/ystj.png" mode="aspectFit" style="width: 100%; height: 100%;" />
+    </view>
+    
+    <view bindtap="goActivities" style="width: 48%; height: 200rpx; display: flex; align-items: center; justify-content: center;">
+      <image src="https://dowell-1416063134.cos.ap-beijing.myqcloud.com/miniprogramimg/gfhd.png" mode="aspectFit" style="width: 100%; height: 100%;" />
+    </view>
+    
+    <view bindtap="goCalendar" style="width: 48%; height: 200rpx; display: flex; align-items: center; justify-content: center;">
+      <image src="https://dowell-1416063134.cos.ap-beijing.myqcloud.com/miniprogramimg/ysrl.png" mode="aspectFit" style="width: 100%; height: 100%;" />
+    </view>
+  </view>
+
+  <!-- 今日推荐 -->
+  <view style="padding: 30rpx;">
+    <button class="btn-primary" style="width: 100%; font-size: 30rpx;">🥤 选择今日推荐豆浆</button>
+    <text class="text-primary" style="font-size: 24rpx; display: block; text-align: right; margin-top: 12rpx;">查看配比 ⓘ</text>
+  </view>
+
+  <!-- 底部控制 -->
+  <view class="flex-between" style="padding: 0 30rpx 40rpx;">
+    <!-- 左侧：厨电控制 -->
+    <view class="card flex-row" style="flex: 1; padding: 24rpx 0; justify-content: center; gap: 12rpx; border-radius: 40rpx; margin-bottom: 0;">
+      <view style="width: 24rpx; height: 24rpx; border: 3rpx solid rgba(255,255,255,0.8); border-radius: 50%; position: relative; border-style: dashed;"></view>
+      <text style="font-size: 28rpx; font-weight: 500; color: rgba(255,255,255,0.9);">厨电控制</text>
+    </view>
+    
+    <!-- 中部：高亮停止 -->
+    <view style="width: 120rpx; height: 120rpx; background: linear-gradient(135deg, #FF6B6B, #E85454); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 30rpx; box-shadow: 0 12rpx 30rpx rgba(232,84,84,0.4); border: 2rpx solid rgba(255,255,255,0.2);">
+      <text style="font-size: 30rpx; font-weight: bold; color: #fff; letter-spacing: 2rpx;">停止</text>
+    </view>
+    
+    <!-- 右侧：更多功能 -->
+    <view class="card flex-row" style="flex: 1; padding: 24rpx 0; justify-content: center; gap: 12rpx; border-radius: 40rpx; margin-bottom: 0;">
+      <view style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rpx; width: 24rpx; height: 24rpx;">
+        <view style="border: 3rpx solid rgba(255,255,255,0.8); border-radius: 4rpx;"></view>
+        <view style="border: 3rpx solid rgba(255,255,255,0.8); border-radius: 4rpx;"></view>
+        <view style="border: 3rpx solid rgba(255,255,255,0.8); border-radius: 4rpx;"></view>
+        <view style="border: 3rpx solid rgba(255,255,255,0.8); border-radius: 4rpx;"></view>
+      </view>
+      <text style="font-size: 28rpx; font-weight: 500; color: rgba(255,255,255,0.9);">配置面板</text>
+    </view>
+  </view>
+</view>

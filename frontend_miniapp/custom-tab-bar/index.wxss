@@ -1,0 +1,109 @@
+/* 极简玻璃屋 Tab Bar 容器 */
+.tab-bar-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 160rpx;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  pointer-events: none; /* 让空白处不遮挡页面点击 */
+  z-index: 9999;
+}
+
+/* 内部的悬浮船坞 (Dock) */
+.tab-bar-dock {
+  width: 80%;
+  max-width: 600rpx;
+  height: 110rpx;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.6);
+  border-radius: 60rpx;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 20rpx;
+  pointer-events: auto; /* 恢复点击 */
+}
+
+.tab-bar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+/* 图标容器 (加上过渡动画) */
+.icon-wrap {
+  position: relative;
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.5;
+}
+
+/* 选中态：上浮并放大并发光 */
+.icon-wrap.active {
+  opacity: 1;
+  transform: translateY(-4rpx) scale(1.15);
+  filter: drop-shadow(0 0 10rpx rgba(0, 211, 127, 0.6));
+}
+
+/* 文字标签 */
+.tab-text {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 8rpx;
+  font-weight: 500;
+  transition: all 0.3s;
+  letter-spacing: 1rpx;
+}
+.tab-text.text-active {
+  color: #00D37F;
+  font-weight: 700;
+}
+
+/* ==== 纯 CSS 高级图标绘制 ==== */
+
+/* 1. 主页 (简约双层折屋) */
+.css-tab-home { position: relative; width: 40rpx; height: 40rpx; }
+.css-tab-home .roof { 
+  width: 22rpx; height: 22rpx; 
+  border: 4rpx solid #fff; border-radius: 4rpx; 
+  transform: translateX(-50%) rotate(45deg); 
+  position: absolute; top: 4rpx; left: 50%; 
+  border-right: none; border-bottom: none;
+}
+.css-tab-home .base { 
+  width: 28rpx; height: 16rpx; 
+  border: 4rpx solid #fff; border-top: none; 
+  position: absolute; bottom: 4rpx; left: 50%; 
+  transform: translateX(-50%); 
+  border-radius: 0 0 6rpx 6rpx;
+}
+.active .css-tab-home .roof, .active .css-tab-home .base { border-color: #00D37F; }
+
+/* 2. AI 助手 (量子光圈) */
+.css-tab-ai { position: relative; width: 36rpx; height: 36rpx; display: flex; align-items: center; justify-content: center;}
+.css-tab-ai .core { width: 14rpx; height: 14rpx; background: #fff; border-radius: 50%; position: relative; z-index: 2;}
+.css-tab-ai .ring { position: absolute; width: 32rpx; height: 32rpx; border: 3rpx dashed #fff; border-radius: 50%; animation: spin 4s linear infinite;}
+.active .css-tab-ai .core { background: #00D37F; box-shadow: 0 0 10rpx #00D37F; }
+.active .css-tab-ai .ring { border-color: #00D37F; }
+
+/* 3. 我的 (机甲指纹躯体) */
+.css-tab-me { position: relative; width: 32rpx; height: 36rpx; display: flex; flex-direction: column; align-items: center; justify-content: space-between;}
+.css-tab-me .head { width: 14rpx; height: 14rpx; border: 4rpx solid #fff; border-radius: 50%; }
+.css-tab-me .body { width: 26rpx; height: 12rpx; border: 4rpx solid #fff; border-bottom: none; border-radius: 12rpx 12rpx 0 0; }
+.active .css-tab-me .head, .active .css-tab-me .body { border-color: #00D37F; }
+
+@keyframes spin { 100% { transform: rotate(360deg); } }

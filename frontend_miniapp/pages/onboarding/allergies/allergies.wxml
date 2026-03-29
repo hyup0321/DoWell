@@ -1,0 +1,27 @@
+<!--pages/onboarding/allergies/allergies.wxml-->
+<view class="container-full" style="padding: 0 40rpx 40rpx;">
+  <view class="brand-logo-neo" style="margin-top: {{navBarTop}}px; height: {{navBarHeight}}px; align-items: center; margin-bottom: 50rpx; overflow: visible;">
+    <image src="https://dowell-1416063134.cos.ap-beijing.myqcloud.com/miniprogramimg/logo.png" mode="aspectFit" style="width: 280rpx; height: 140%; mix-blend-mode: lighten; transform: translateY(-5%);" />
+  </view>
+  <view class="text-center">
+    <text style="font-size: 44rpx; font-weight: 700; color: var(--color-primary); display: block;">新手任务</text>
+    <text class="text-hint" style="font-size: 26rpx; display: block; margin-top: 10rpx;">完成信息记录，为您生成专属方案</text>
+  </view>
+  <view class="progress-bar" style="margin: 30rpx 0;">
+    <view class="progress-fill" style="width: 90%;"><view class="progress-dot"></view></view>
+  </view>
+  <view class="text-center" style="margin-top: 30rpx;">
+    <text style="font-size: 40rpx; font-weight: 700;">您过敏的食物有哪些？</text>
+    <text style="font-size: 26rpx; color: rgba(255,255,255,0.4); margin-left: 8rpx;">（多选）</text>
+    <text class="text-hint" style="font-size: 24rpx; display: block; margin-top: 12rpx;">信息筛选遵循隐私保护原则，绝不会泄露您的个人隐私！</text>
+  </view>
+  <view class="tag-grid" style="margin-top: 40rpx;">
+    <view wx:for="{{allergens}}" wx:key="*this" class="tag-item {{selected[index] ? 'selected' : ''}}" bindtap="toggleItem" data-index="{{index}}">{{item}}</view>
+    <view class="tag-item {{noneSelected ? 'selected' : ''}}" bindtap="selectNone">以上均无 {{noneSelected ? '✓' : ''}}</view>
+    <view class="tag-item" bindtap="selectOther">其他</view>
+  </view>
+  <view class="bottom-buttons" style="position: fixed; bottom: 60rpx; left: 0; right: 0;">
+    <button class="btn-secondary" bindtap="goPrev">上一页</button>
+    <button class="btn-primary" bindtap="goNext">下一页</button>
+  </view>
+</view>

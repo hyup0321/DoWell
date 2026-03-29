@@ -1,0 +1,130 @@
+/* pages/diet-recommendation/diet-recommendation.wxss */
+.color-dots {
+  display: flex;
+  gap: 12rpx;
+}
+.dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 2rpx 6rpx rgba(0,0,0,0.3);
+}
+
+.loader {
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid rgba(126,200,126,0.2);
+  border-top-color: #7EC87E;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* 餐盘整体设计 */
+.tray-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20rpx;
+}
+
+.tray-board {
+  width: 680rpx;
+  height: 480rpx;
+  background: #F8F5E6; /* 米黄色餐盘底色 */
+  border-radius: 60rpx;
+  box-shadow: 0 10rpx 40rpx rgba(0,0,0,0.5), inset 0 4rpx 10rpx rgba(255,255,255,0.8);
+  position: relative;
+  padding: 24rpx;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 200rpx 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 20rpx;
+}
+
+/* 统一格子样式 */
+.tray-slot {
+  background: #E8F2E8; /* 浅绿内凹感 */
+  border-radius: 30rpx;
+  box-shadow: inset 0 4rpx 12rpx rgba(0,0,0,0.06), 0 2rpx 4rpx rgba(255,255,255,0.9);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.slot-drink {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  border-radius: 50%; /* 圆形饮品区 */
+  width: 180rpx;
+  height: 180rpx;
+  margin: auto;
+}
+
+.slot-fruit {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+  border-radius: 50%; /* 圆形水果区 */
+  width: 180rpx;
+  height: 180rpx;
+  margin: auto;
+}
+
+.slot-meat {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+
+.slot-veg {
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+}
+
+.slot-staple {
+  grid-column: 2 / 4;
+  grid-row: 2 / 3;
+}
+
+.slot-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24rpx;
+  color: rgba(0,0,0,0.3);
+  font-weight: bold;
+  pointer-events: none;
+  z-index: 1;
+  text-align: center;
+  width: 90%;
+}
+
+.food-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: inherit;
+}
+
+.food-name {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 20rpx;
+  text-align: center;
+  padding: 6rpx 0;
+  z-index: 3;
+}

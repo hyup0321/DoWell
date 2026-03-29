@@ -1,0 +1,55 @@
+<view class="container-full" style="display: flex; flex-direction: column; height: 100vh; background: #1A1A1A;">
+  <!-- 顶部导航 -->
+  <view style="margin-top: {{navBarTop}}px; height: {{navBarHeight}}px; padding: 0 30rpx; flex-shrink: 0; display: flex; align-items: center; gap: 20rpx; border-bottom: 1rpx solid rgba(255,255,255,0.05); padding-bottom: 20rpx; margin-bottom: 20rpx;">
+    <text style="font-size: 44rpx; font-weight: 300;" bindtap="goBack">‹</text>
+    <text style="font-size: 36rpx; font-weight: bold; letter-spacing: 2rpx;">官方活动中心</text>
+  </view>
+
+  <scroll-view scroll-y style="flex: 1; height: 0; padding: 30rpx; box-sizing: border-box;">
+    
+    <block wx:if="{{loading}}">
+      <view style="text-align: center; margin-top: 100rpx;">
+        <view class="loader" style="margin: 0 auto 20rpx;"></view>
+        <view style="color: rgba(255,255,255,0.5); font-size: 24rpx;">正在加载精彩活动...</view>
+      </view>
+    </block>
+    
+    <block wx:elif="{{activities.length > 0}}">
+      <view wx:for="{{activities}}" wx:key="id" class="activity-card" bindtap="openDetail" data-item="{{item}}">
+        <image class="activity-img" src="{{item.image_url}}" mode="aspectFill" lazy-load="true"></image>
+        <view class="activity-content">
+          <view class="activity-title">{{item.title}}</view>
+          <view class="activity-desc">{{item.content}}</view>
+          <view style="display: flex; justify-content: space-between; align-items: center; margin-top: 24rpx;">
+            <view class="status-badge">进行中</view>
+            <view style="color: #7EC87E; font-size: 24rpx; font-weight: bold;">去参与 ➔</view>
+          </view>
+        </view>
+      </view>
+      <view style="text-align: center; color: rgba(255,255,255,0.3); font-size: 22rpx; margin: 40rpx 0 60rpx;">没有更多活动啦</view>
+    </block>
+    
+    <block wx:else>
+      <view style="text-align: center; margin-top: 200rpx; color: rgba(255,255,255,0.4);">
+        <text style="font-size: 80rpx; display: block; margin-bottom: 20rpx;">🍃</text>
+        <text style="font-size: 28rpx;">当前暂无进行中的活动</text>
+      </view>
+    </block>
+    
+  </scroll-view>
+
+  <!-- 活动详情弹窗 (简易实现) -->
+  <view class="modal-mask" wx:if="{{showDetail}}" bindtap="closeDetail">
+    <view class="modal-content" catchtap="preventTap">
+      <image src="{{currentDetail.image_url}}" mode="aspectFill" style="width: 100%; height: 350rpx; border-radius: 30rpx 30rpx 0 0;"></image>
+      <view style="padding: 40rpx 30rpx;">
+        <view style="font-size: 36rpx; font-weight: bold; margin-bottom: 20rpx; color: #fff;">{{currentDetail.title}}</view>
+        <view style="font-size: 28rpx; color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 50rpx;">
+          {{currentDetail.content}}
+        </view>
+        <button class="btn-primary" bindtap="closeDetail" style="width: 100%; font-size: 30rpx; padding: 20rpx 0;">我知道了</button>
+      </view>
+    </view>
+  </view>
+
+</view>

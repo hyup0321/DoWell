@@ -1,0 +1,89 @@
+<!--pages/constitution/result/result.wxml-->
+<scroll-view scroll-y class="container-full" style="height: 100vh; box-sizing: border-box; padding-left: 40rpx; padding-right: 40rpx; padding-bottom: 60rpx;">
+  <!-- 新版本深色高定 Logo -->
+  <view class="brand-logo-neo" style="margin-top: {{navBarTop}}px; height: {{navBarHeight}}px; align-items: center; margin-bottom: 50rpx; overflow: visible;">
+    <image src="https://dowell-1416063134.cos.ap-beijing.myqcloud.com/miniprogramimg/logo.png" mode="aspectFit" style="width: 280rpx; height: 140%; mix-blend-mode: lighten; transform: translateY(-5%);" />
+  </view>
+
+  <view class="flex-between">
+    <text style="font-size: 38rpx; font-weight: 700;">您的体质类型是：</text>
+    <text class="text-primary" style="font-size: 28rpx;" bindtap="skipToHome">跳过</text>
+  </view>
+
+  <!-- 柱状图 -->
+  <view style="margin: 40rpx 0; padding: 20rpx;">
+    <text class="text-hint" style="font-size: 24rpx; display: block; margin-bottom: 20rpx;">转化分</text>
+    <!-- Y轴 + 柱状图 -->
+    <view class="flex-row" style="align-items: flex-end; height: 360rpx;">
+      <!-- Y轴标签 -->
+      <view style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; margin-right: 16rpx;">
+        <text class="text-hint" style="font-size: 20rpx;">100</text>
+        <text class="text-hint" style="font-size: 20rpx;">80</text>
+        <text class="text-hint" style="font-size: 20rpx;">60</text>
+        <text class="text-hint" style="font-size: 20rpx;">40</text>
+        <text class="text-hint" style="font-size: 20rpx;">20</text>
+        <text class="text-hint" style="font-size: 20rpx;">0</text>
+      </view>
+      <!-- 柱子 -->
+      <view style="flex: 1; display: flex; justify-content: space-around; align-items: flex-end; height: 100%; border-left: 2rpx solid rgba(255,255,255,0.2); border-bottom: 2rpx solid rgba(255,255,255,0.2); padding: 0 10rpx;">
+        <view wx:for="{{topResults}}" wx:key="name" style="display: flex; flex-direction: column; align-items: center; width: {{100/topResults.length}}%;">
+          <text style="font-size: 22rpx; font-weight: 600; margin-bottom: 8rpx;">{{item.percentage}}</text>
+          <view style="width: 60rpx; height: {{item.percentage * 3.2}}rpx; background: {{item.color}}; border-radius: 8rpx 8rpx 0 0; min-height: 10rpx;"></view>
+        </view>
+      </view>
+    </view>
+    <!-- X轴标签 -->
+    <view style="display: flex; justify-content: space-around; margin-left: 50rpx; margin-top: 12rpx;">
+      <text wx:for="{{topResults}}" wx:key="name" class="text-hint" style="font-size: 20rpx; width: {{100/topResults.length}}%; text-align: center;">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 图例 -->
+  <view style="display: flex; flex-wrap: wrap; gap: 16rpx; margin-bottom: 40rpx;">
+    <view wx:for="{{allResults}}" wx:key="name" class="flex-row" style="gap: 8rpx;">
+      <view style="width: 20rpx; height: 20rpx; border-radius: 4rpx; background: {{item.color}};"></view>
+      <text class="text-hint" style="font-size: 20rpx;">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 体质详情 -->
+  <view wx:for="{{topResults}}" wx:key="name" style="margin-bottom: 60rpx;">
+    <text style="font-size: 36rpx; font-weight: 700; display: block; margin-bottom: 30rpx;">0{{index + 1}} {{item.name}}</text>
+
+    <view style="margin-bottom: 24rpx;">
+      <text class="text-primary" style="font-size: 30rpx; font-weight: 600; display: block; margin-bottom: 10rpx; text-decoration: underline;">体质特点</text>
+      <view class="card">
+        <text style="font-size: 26rpx; line-height: 1.8;">{{item.features.body}}</text>
+      </view>
+    </view>
+
+    <view class="flex-between" style="margin-bottom: 24rpx; gap: 20rpx;">
+      <view style="flex: 1;">
+        <text class="text-primary" style="font-size: 28rpx; font-weight: 600; display: block; margin-bottom: 10rpx; text-decoration: underline;">调养方式</text>
+        <view class="card">
+          <text style="font-size: 24rpx; line-height: 1.8;">{{item.features.nurture}}</text>
+        </view>
+      </view>
+      <view style="flex: 1;">
+        <text class="text-primary" style="font-size: 28rpx; font-weight: 600; display: block; margin-bottom: 10rpx; text-decoration: underline;">典型人物</text>
+        <view class="card" style="text-align: center;">
+          <text style="font-size: 60rpx; display: block;">{{item.features.icon}}</text>
+          <text style="font-size: 26rpx; font-weight: 600;">{{item.features.person}}</text>
+        </view>
+      </view>
+    </view>
+
+    <text class="text-primary" style="font-size: 28rpx; font-weight: 600; display: block; margin-bottom: 10rpx; text-decoration: underline;">适宜食物</text>
+    <view style="display: flex; flex-wrap: wrap; gap: 20rpx;">
+      <view wx:for="{{item.features.foods}}" wx:for-item="food" wx:key="*this" style="text-align: center;">
+        <view style="width: 100rpx; height: 100rpx; background: var(--color-bg-card); border-radius: 20rpx; display: flex; align-items: center; justify-content: center;">
+          <text style="font-size: 50rpx;">{{food.icon}}</text>
+        </view>
+        <text class="text-hint" style="font-size: 22rpx; display: block; margin-top: 8rpx;">{{food.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <button class="btn-primary" style="width: 100%; margin: 40rpx 0 100rpx;" bindtap="goHome">进入主页</button>
+</scroll-view>

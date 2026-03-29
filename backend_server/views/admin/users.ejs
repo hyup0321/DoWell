@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户管理 - DoWell</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #1A1A1A; color: #fff; font-family: 'PingFang SC', sans-serif; }
+    .sidebar { position: fixed; left: 0; top: 0; width: 220px; height: 100vh; background: #111; padding: 20px 0; }
+    .sidebar .logo { padding: 10px 24px 30px; font-size: 22px; font-weight: 700; color: #7EC87E; }
+    .sidebar a { display: block; padding: 14px 24px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 15px; transition: all 0.2s; }
+    .sidebar a:hover, .sidebar a.active { color: #fff; background: rgba(126,200,126,0.1); border-left: 3px solid #7EC87E; }
+    .main { margin-left: 220px; padding: 30px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .header h1 { font-size: 24px; }
+    .header .admin-info a { color: #E85454; text-decoration: none; }
+    table { width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.06); border-radius: 12px; overflow: hidden; }
+    th { text-align: left; padding: 14px 16px; color: rgba(255,255,255,0.5); font-size: 13px; background: rgba(255,255,255,0.03); }
+    td { padding: 14px 16px; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .btn-sm { padding: 6px 16px; border: none; border-radius: 6px; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-view { background: rgba(126,200,126,0.2); color: #7EC87E; }
+    .btn-del { background: rgba(232,84,84,0.2); color: #E85454; }
+    .pagination { display: flex; gap: 8px; margin-top: 20px; justify-content: center; }
+    .pagination a { padding: 8px 16px; background: rgba(255,255,255,0.06); border-radius: 8px; color: #fff; text-decoration: none; font-size: 14px; }
+    .pagination a.active { background: #7EC87E; color: #1A1A1A; }
+    .badge-gender { padding: 2px 10px; border-radius: 10px; font-size: 12px; }
+    .badge-male { background: rgba(74,143,231,0.2); color: #4A8FE7; }
+    .badge-female { background: rgba(232,180,184,0.2); color: #E8B4B8; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo">🌱 DoWell</div>
+    <a href="/admin">📊 仪表盘</a>
+    <a href="/admin/users" class="active">👥 用户管理</a>
+    <a href="/admin/foods">📋 食谱管理</a>
+    <a href="/admin/ai-trays">🖼️ AI生成记录</a>
+    <a href="/admin/activities">📢 活动管理</a>
+    <a href="/admin/settings">⚙️ 系统设置</a>
+  </div>
+  <div class="main">
+    <div class="header">
+      <h1>用户管理 <span style="font-size:14px;color:rgba(255,255,255,0.4);">共 <%= total %> 人</span></h1>
+      <div class="admin-info"><a href="/admin/logout">退出</a></div>
+    </div>
+    <table>
+      <tr><th>ID</th><th>用户名</th><th>邮箱</th><th>性别</th><th>积分</th><th>注册时间</th><th>操作</th></tr>
+      <% users.forEach(u => { %>
+      <tr>
+        <td><%= u.id %></td>
+        <td><%= u.username %></td>
+        <td><%= u.email %></td>
+        <td>
+          <% if (u.gender === 'male') { %><span class="badge-gender badge-male">男</span>
+          <% } else if (u.gender === 'female') { %><span class="badge-gender badge-female">女</span>
+          <% } else { %>-<% } %>
+        </td>
+        <td><%= u.points %></td>
+        <td><%= new Date(u.created_at).toLocaleDateString() %></td>
+        <td>
+          <a href="/admin/users/<%= u.id %>" class="btn-sm btn-view">详情</a>
+          <form method="POST" action="/admin/users/<%= u.id %>/delete" style="display:inline;" onsubmit="return confirm('确定删除？')">
+            <button type="submit" class="btn-sm btn-del">删除</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </table>
+    <% const totalPages = Math.ceil(total / limit); %>
+    <% if (totalPages > 1) { %>
+    <div class="pagination">
+      <% for (let i = 1; i <= totalPages; i++) { %>
+        <a href="/admin/users?page=<%= i %>" class="<%= i === page ? 'active' : '' %>"><%= i %></a>
+      <% } %>
+    </div>
+    <% } %>
+  </div>
+</body>
+</html>
